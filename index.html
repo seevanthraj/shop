@@ -135,7 +135,7 @@
 <script>
 // Products come from a published Google Sheet when SHEET_CSV is set, otherwise from products.json.
 // Sheet columns: n, name, price, store, cat, img, link, reel (yes/no)
-const SHEET_CSV = "";
+const SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS22__drxEeeDdwg5KsXMCz6zmA-0vY5EHrD--r9WBba2yszXe0oWbnaJ_CaagNNN1c74m7cWmqHCdj/pub?output=csv";
 
 const grid = document.getElementById("grid");
 const q = document.getElementById("q");
@@ -172,6 +172,7 @@ async function load() {
     if (SHEET_CSV) {
       const res = await fetch(SHEET_CSV, { cache: "no-store" });
       products = parseCSV(await res.text());
+      if (!products.some(p => p.n && p.name && p.link)) throw new Error("empty sheet");
     } else {
       products = await (await fetch("products.json", { cache: "no-cache" })).json();
     }
