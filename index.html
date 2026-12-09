@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop my setup · @seevanthraj</title>
+<meta name="description" content="Every product from @seevanthraj's reels, numbered to match the videos.">
+<meta name="theme-color" content="#0B0D12">
+<meta property="og:title" content="Shop my setup · @seevanthraj">
+<meta property="og:description" content="Every product from my reels, numbered to match the videos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0B0D12; --card: #141821; --card2: #1B202B; --line: rgba(255,255,255,.08);
+    --ink: #FFFFFF; --muted: #9AA3B2; --volt: #3DFF6E; --amber: #FFC233; --amber2: #FF9F1C;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--night); color: var(--ink);
+    font-family: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+    min-height: 100vh;
+    background-image: radial-gradient(ellipse 80% 40% at 50% -10%, rgba(61,255,110,.10), transparent 70%);
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 28px 16px 48px; }
+
+  header { text-align: center; margin-bottom: 22px; }
+  .avatar {
+    width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 12px;
+    display: grid; place-items: center; font-weight: 800; font-size: 26px; color: var(--night);
+    background: linear-gradient(135deg, var(--volt), #2EF2E0);
+    box-shadow: 0 0 0 3px var(--night), 0 0 0 5px rgba(61,255,110,.35);
+  }
+  .handle { font-weight: 700; font-size: 15px; color: var(--muted); letter-spacing: .02em; }
+  h1 { margin: 6px 0 6px; font-size: clamp(30px, 7vw, 44px); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+  h1 em {
+    font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 800;
+    background: linear-gradient(180deg, #FFD54A, var(--amber) 45%, var(--amber2));
+    -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em;
+  }
+  .sub { color: var(--muted); font-size: 15px; margin: 0; }
+  .sub b { color: var(--volt); font-weight: 700; }
+
+  .tools { position: sticky; top: 0; z-index: 5; padding: 10px 0 12px; background: linear-gradient(var(--night) 78%, transparent); }
+  .search {
+    display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 0 14px; height: 48px;
+  }
+  .search:focus-within { border-color: rgba(61,255,110,.55); }
+  .search svg { flex: none; opacity: .6; }
+  .search input {
+    flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--ink);
+    font: 600 16px "Inter Tight", system-ui, sans-serif;
+  }
+  .search input::placeholder { color: #6B7383; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding-top: 10px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none; border: 1px solid var(--line); background: var(--card); color: var(--muted);
+    font: 700 13px "Inter Tight", system-ui, sans-serif; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--volt); color: var(--night); border-color: var(--volt); }
+
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 4px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  .card {
+    position: relative; display: flex; flex-direction: column; background: var(--card);
+    border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+    text-decoration: none; color: inherit; transition: transform .15s ease, border-color .15s ease;
+  }
+  .card:hover { transform: translateY(-2px); border-color: rgba(61,255,110,.4); }
+  .card:focus-visible { outline: 2px solid var(--volt); outline-offset: 2px; }
+  .pic { position: relative; aspect-ratio: 4 / 5; background: #fff; }
+  .pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .card.reel .pic { background: #000; }
+  .card.reel .pic img { object-fit: cover; object-position: 50% 30%; }
+  .num {
+    position: absolute; top: 8px; left: 8px; min-width: 40px; height: 30px; padding: 0 9px;
+    border-radius: 10px; display: grid; place-items: center;
+    background: rgba(11,13,18,.86); color: var(--volt); font-weight: 800; font-size: 15px;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .tag {
+    position: absolute; bottom: 8px; left: 8px; padding: 5px 9px; border-radius: 999px;
+    background: var(--amber); color: var(--night); font-weight: 800; font-size: 11px; letter-spacing: .04em;
+  }
+  .body { padding: 11px 12px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .name { font-weight: 700; font-size: 14px; line-height: 1.25; margin: 0;
+          display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: auto; }
+  .price { font-weight: 800; font-size: 18px; color: var(--ink); }
+  .store { font-weight: 600; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .buy {
+    margin-top: 4px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+    background: var(--card2); color: var(--volt); font-weight: 800; font-size: 14px; border: 1px solid rgba(61,255,110,.25);
+  }
+  .card:hover .buy { background: var(--volt); color: var(--night); }
+
+  .empty { text-align: center; color: var(--muted); padding: 40px 0; display: none; }
+  footer { margin-top: 32px; text-align: center; color: #6B7383; font-size: 12.5px; line-height: 1.6; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="avatar" aria-hidden="true">S</div>
+    <div class="handle">@seevanthraj</div>
+    <h1>Shop my <em>setup.</em></h1>
+    <p class="sub">Saw it in a reel? Find it by its <b>number</b>.</p>
+  </header>
+
+  <div class="tools">
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" inputmode="search" placeholder="Search a number or product…" aria-label="Search products" autocomplete="off">
+    </label>
+    <div class="chips" id="chips" role="toolbar" aria-label="Filter by category"></div>
+  </div>
+
+  <main class="grid" id="grid" aria-live="polite"></main>
+  <p class="empty" id="empty">Nothing matches that. Try a number like <b>12</b>.</p>
+
+  <footer>
+    Prices change often, so check the latest price on the store's page.<br>
+    Some links are affiliate links: I may earn a small commission, at no extra cost to you.<br>
+    <a href="https://www.instagram.com/seevanthraj/">Instagram</a>
+  </footer>
+</div>
+
+<script>
+// Products come from a published Google Sheet when SHEET_CSV is set, otherwise from products.json.
+// Sheet columns: n, name, price, store, cat, img, link, reel (yes/no)
+const SHEET_CSV = "";
+
+const grid = document.getElementById("grid");
+const q = document.getElementById("q");
+const chipsEl = document.getElementById("chips");
+const empty = document.getElementById("empty");
+let products = [], active = "All";
+
+function parseCSV(text) {
+  const rows = []; let row = [], cell = "", quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (c === '"') quoted = false;
+      else cell += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(cell); rows.push(row); row = []; cell = "";
+    } else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  const head = rows.shift().map(h => h.trim().toLowerCase());
+  return rows.filter(r => r.some(v => v.trim())).map(r => {
+    const o = {}; head.forEach((h, i) => o[h] = (r[i] || "").trim());
+    o.n = Number(o.n); o.reel = /^(y|yes|true|1)$/i.test(o.reel || "");
+    return o;
+  });
+}
+
+async function load() {
+  try {
+    if (SHEET_CSV) {
+      const res = await fetch(SHEET_CSV, { cache: "no-store" });
+      products = parseCSV(await res.text());
+    } else {
+      products = await (await fetch("products.json", { cache: "no-cache" })).json();
+    }
+  } catch (e) {
+    products = await (await fetch("products.json")).json();
+  }
+  products = products.filter(p => p.n && p.name && p.link).sort((a, b) => b.n - a.n);
+  buildChips(); render();
+}
+
+function buildChips() {
+  const cats = ["All", ...new Set(products.map(p => p.cat).filter(Boolean))];
+  chipsEl.innerHTML = "";
+  cats.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.type = "button"; b.textContent = c;
+    b.setAttribute("aria-pressed", c === active);
+    b.onclick = () => { active = c; buildChips(); render(); };
+    chipsEl.appendChild(b);
+  });
+}
+
+function esc(s) { return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
+
+function render() {
+  const term = q.value.trim().toLowerCase().replace(/^#/, "");
+  const list = products.filter(p => {
+    if (active !== "All" && p.cat !== active) return false;
+    if (!term) return true;
+    if (/^\d+$/.test(term)) return String(p.n) === term;
+    return (p.name + " " + p.store + " " + p.cat).toLowerCase().includes(term);
+  });
+  grid.innerHTML = list.map(p => `
+    <a class="card${p.reel ? " reel" : ""}" href="${esc(p.link)}" target="_blank" rel="noopener sponsored">
+      <div class="pic">
+        <img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" decoding="async">
+        <span class="num">#${p.n}</span>
+        ${p.reel ? '<span class="tag">REVIEWED</span>' : ""}
+      </div>
+      <div class="body">
+        <p class="name">${esc(p.name)}</p>
+        <div class="meta"><span class="price">${esc(p.price || "")}</span><span class="store">${esc(p.store || "")}</span></div>
+        <span class="buy">Buy now ↗</span>
+      </div>
+    </a>`).join("");
+  empty.style.display = list.length ? "none" : "block";
+}
+
+q.addEventListener("input", render);
+const hash = location.hash.replace("#", "");
+if (/^\d+$/.test(hash)) q.value = hash;
+load();
+</script>
+</body>
+</html>
